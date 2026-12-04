@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Artículos · Portafolio de Leonardo Armani Aguirre Vera. Ingeniería en Inteligencia Artificial y Negocios Internacionales.">
+<title>Artículos | Leonardo Armani Aguirre Vera</title>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="interfaz.js">
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html">
+<span class="logo" aria-hidden="true">AV</span>Leonardo Armani</a>
+<nav aria-label="Principal">
+<a href="index.html" >Inicio</a>
+<a href="proyectos.html" >Proyectos</a>
+<a href="acreditaciones.html" >Acreditaciones</a>
+<a href="articulos.html" aria-current="page">Artículos</a>
+</nav>
+</header>
+<main>
+<div class="intro">
+<small>Notas de proyecto</small>
+<h1>Artículos<em>.</em>
+</h1>
+<p class="lead">Apuntes breves sobre las decisiones que tomé al modelar problemas de ingeniería.</p>
+</div>
+<div class="row">
+<div class="meta">Grafos · Nota técnica</div>
+<div>
+<h3>¿Qué significa la ruta más corta?</h3>
+<p>Si cada conexión del Metro vale uno, recorrer tres tramos siempre cuesta menos que recorrer cuatro. En la práctica, un transbordo largo puede invertir esa ventaja. La respuesta depende de qué representa el peso de una arista.</p>
+<p>En mi modelo elegí contar tramos. Eso me permitió comprobar el resultado de Dijkstra con una búsqueda en anchura. Para estimar minutos tendría que incorporar tiempos de viaje y esperas. Para penalizar transbordos también tendría que distinguir la línea de llegada.</p>
+<p>
+<a href="metro.html">Explorar el modelo del Metro →</a>
+</p>
+</div>
+</div>
+<div class="row">
+<div class="meta">Simulación · Nota técnica</div>
+<div>
+<h3>¿Qué oculta un promedio?</h3>
+<p>Dos grupos de simulaciones pueden tener el mismo saldo promedio y riesgos muy distintos. Si en uno todos los resultados se concentran cerca de la media y en el otro hay valores extremos, el promedio por sí solo no permite distinguirlos.</p>
+<p>Por eso, al estudiar las 10,000 trayectorias de mi simulación de retiro, conviene mirar también la dispersión y los resultados de la parte baja de la distribución. Cada conclusión depende de los supuestos del ejercicio.</p>
+<p>
+<a href="monte.html">Explorar la simulación →</a>
+</p>
+</div>
+</div>
+</main>
+<footer>
+<span>© Leonardo Armani Aguirre Vera · Ciudad de México</span>
+<a href="mailto:av.esc.armani@gmail.com">av.esc.armani@gmail.com</a>
+<a href="https://github.com/armani-av">GitHub ↗</a>
+</footer>
+</body>
+</html>

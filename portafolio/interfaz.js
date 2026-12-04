@@ -1,0 +1,12 @@
+const ns='http://www.w3.org/2000/svg';
+document.querySelectorAll('.art').forEach(el=>{
+ const k=+el.dataset.i,hero=k===0,H=hero?500:260,red=k%3===1,ink=red?'#fff5e9':'#bd1427',bg=red?'#b61426':k%3===2?'#f2eeea':'#faf5f2';
+ let s='<svg aria-hidden="true" viewBox="0 0 500 '+H+'" style="background:'+bg+'"><g fill="none" stroke="'+ink+'">';
+ const line=(d,w=1)=>s+='<path d="'+d+'" stroke-width="'+w+'"/>',dot=(x,y,r)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+ink+'"/>',f=n=>n.toFixed(2);
+ if(hero){for(let i=0;i<168;i++){let a=i*Math.PI/84,x=250+110*Math.cos(a),y=245+104*Math.sin(a),r=85+35*Math.sin(3*a);s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(46+18*Math.cos(2*a))+'" transform="rotate('+(a*180/Math.PI+42)+' '+x+' '+y+')" stroke-width="1.25"/>'}for(let x of [24,476])for(let y of [24,476])line('M'+(x-5)+' '+y+'h10m-5 -5v10');}
+ else if(k===2){for(let [x,y,r,t] of [[174,105,21,-24],[222,71,23,-10],[277,71,23,10],[326,105,21,24]])s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="31" transform="rotate('+t+' '+x+' '+y+')" fill="'+ink+'"/>';for(let i=0;i<25;i++)line('M250 '+(109+i*3)+' C210 '+(109+i*3)+' 142 '+(225-i)+' 212 '+(211-i*.75)+' S310 '+(240-i)+' 322 '+(199-i*.7)+' Q'+(322-i)+' '+(158+i)+' 250 '+(109+i*3))}
+ else if([4,7,10].includes(k)){let pts=Array.from({length:12},(_,i)=>[66+(i%4)*122,47+Math.floor(i/4)*82+18*Math.sin(i+k)]);pts.forEach(([x,y],i)=>{for(let j of [i+1,i+4,i+k%3+3])if(pts[j]&&Math.abs(pts[j][0]-x)<150)line('M'+x+' '+y+'L'+pts[j].join(' '),i%3?1:4)});pts.forEach(([x,y],i)=>dot(x,y,i%3?6:11))}
+ else for(let i=0;i<43;i++){let t=i/42;if(k===1||k===3||k===5){s+='<rect x="'+(93+120*t)+'" y="'+(45+45*t)+'" width="188" height="126" rx="5" transform="rotate('+((t-.5)*(k===1?65:20)-12)+' 250 130)"/>'}else{let d='';for(let j=0;j<=100;j++){let x=j/100,y=135+(t-.5)*120+55*Math.sin(x*6+k+t*3)*(k===6?x:1);d+=(j?'L':'M')+f(40+x*420)+' '+f(y)}line(d)}}
+ el.innerHTML=s+'</g></svg>'
+});
+document.querySelectorAll('button[data-cat]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button[data-cat]').forEach(c=>c.setAttribute('aria-pressed',c===b));document.querySelectorAll('.card').forEach(c=>c.hidden=!!b.dataset.cat&&c.dataset.cat!==b.dataset.cat)})
